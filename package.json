@@ -1,0 +1,14 @@
+{
+  "name": "@awakmas/hccs-auth-browser",
+  "version": "0.1.0",
+  "description": "HCCS auth helper for browser applications",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test ./test/**/*.test.js"
+  },
+  "license": "MIT"
+}
