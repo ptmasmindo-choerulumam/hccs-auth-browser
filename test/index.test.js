@@ -61,3 +61,23 @@ test("apiFetch handles unauthorized response", async () => {
   });
   assert.equal(runtime.location.href, "/auth/sign-in");
 });
+
+test("checkPageAccess hits has-access endpoint once", async () => {
+  const calls = [];
+  const runtime = createRuntime({
+    localStorage: { getItem: () => "valid-token" },
+    fetch: async (url) => {
+      calls.push(String(url));
+      return new Response("ok", { status: 200 });
+    },
+  });
+  const client = createClient({
+    basePath: "http://example.test/",
+    useHccsMiddleware: true,
+    pageName: "admin",
+  }, runtime);
+
+  const response = await client.checkPageAccess();
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls, ["http://example.test/api/auth/has-access-to-page?page=admin"]);
+});

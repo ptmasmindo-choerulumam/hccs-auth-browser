@@ -12,6 +12,8 @@ export function createClient(config = {}, runtime = window) {
     useHccsMiddleware: Boolean(config.useHccsMiddleware),
     accessTokenStorageKey: config.accessTokenStorageKey || "accessToken",
     loginPath: config.loginPath || "/auth/sign-in",
+    hasAccessPath: config.hasAccessPath || "api/auth/has-access-to-page",
+    pageName: config.pageName || config.appName || "",
   };
 
   function appURL(path) {
@@ -66,9 +68,25 @@ export function createClient(config = {}, runtime = window) {
     return response;
   }
 
+  async function checkPageAccess(options = {}) {
+    const pageName = String(options.pageName || options.appName || settings.pageName).trim();
+    if (!pageName) {
+      throw new Error("pageName atau appName wajib diisi.");
+    }
+
+    const separator = settings.hasAccessPath.includes("?") ? "&" : "?";
+    const path = `${settings.hasAccessPath}${separator}page=${encodeURIComponent(pageName)}`;
+    const response = await apiFetch(path, options.fetchOptions || {});
+    if (!response.ok) {
+      throw new Error("Akses ke halaman tidak diizinkan.");
+    }
+    return response;
+  }
+
   return {
     appURL,
     apiFetch,
+    checkPageAccess,
     getAccessToken,
     redirectToLogin,
   };

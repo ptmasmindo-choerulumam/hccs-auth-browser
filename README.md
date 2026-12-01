@@ -12,7 +12,11 @@ Library JavaScript untuk web browser.
     useHccsMiddleware: true,
     accessTokenStorageKey: "accessToken",
     loginPath: "/auth/sign-in",
+    pageName: "admin",
   });
+
+  // Satu request langsung ke /api/auth/has-access-to-page
+  await client.checkPageAccess();
 </script>
 ```
 

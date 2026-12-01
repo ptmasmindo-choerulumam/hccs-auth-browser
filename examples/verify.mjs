@@ -15,11 +15,12 @@ const client = createClient(
     basePath: "http://mock-hccs:8080",
     useHccsMiddleware: true,
     loginPath: "/auth/sign-in",
+    pageName: "admin",
   },
   runtime
 );
 
-const response = await client.apiFetch("/api/auth/me");
+const response = await client.checkPageAccess();
 if (!response.ok) {
   throw new Error(`expected status 200, got ${response.status}`);
 }
@@ -27,7 +28,7 @@ if (!response.ok) {
 runtime.localStorage.getItem = () => "";
 let missingTokenError = "";
 try {
-  await client.apiFetch("/api/auth/me");
+  await client.checkPageAccess();
 } catch (error) {
   missingTokenError = error instanceof Error ? error.message : String(error);
 }
