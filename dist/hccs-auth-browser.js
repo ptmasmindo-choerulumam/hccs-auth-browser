@@ -70,13 +70,8 @@
     }
 
     async function checkPageAccess(options) {
-      const pageName = String(options?.pageName || options?.appName || settings.pageName).trim();
-      if (!pageName) {
-        throw new Error("pageName atau appName wajib diisi.");
-      }
-
       const separator = settings.hasAccessPath.includes("?") ? "&" : "?";
-      const path = `${settings.hasAccessPath}${separator}page=${encodeURIComponent(pageName)}`;
+      const path = `${settings.hasAccessPath}${separator}`;
       const response = await apiFetch(path, options?.fetchOptions || {});
       if (!response.ok) {
         throw new Error("Akses ke halaman tidak diizinkan.");

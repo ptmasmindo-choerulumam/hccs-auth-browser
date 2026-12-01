@@ -25,3 +25,12 @@ Library JavaScript untuk web browser.
 ```bash
 npm test
 ```
+
+## GitHub Action publish npm
+
+Workflow: [.github/workflows/publish-npm.yml](/home/choerulumam/awakmas-project/libs/hccs-auth-browser/.github/workflows/publish-npm.yml)
+
+Set repository secret:
+- `NPM_TOKEN`
+
+Publish akan jalan saat push tag `v*` (contoh: `v0.1.1`) atau manual `workflow_dispatch`.
